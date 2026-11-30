@@ -1,9 +1,15 @@
 # DOTFILES
 
-### Visual Studio Setup
+### Zed 
+- Windows
+  - Copy the files in %appdata%\Zed\
+
+### Visual Studio
  > [!WARNING]
  >Untested on Visual Studio versions older than 18.12.1
- - Copy the files into %localappdata%\Microsoft\VisualStudio\\{"CurrentVersion"}
+ - Import vs_exported.vssettings in Visual Studio using Tools -> Import and Export Settings
+ - Import resharper_exported.DotSettings using Resharper Configuration -> Manage... -> This Computer -> Import and Export -> Export from File...
+ - Copy settings.json and ColorThemes files into %localappdata%\Microsoft\VisualStudio\\{"CurrentVersion"}
  ---
 ### Scripts
 - Windows
