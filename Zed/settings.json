@@ -1,0 +1,94 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "buffer_line_height": "comfortable",
+  "soft_wrap": "editor_width",
+  "remove_trailing_whitespace_on_save": false,
+  "debugger": {
+    "button": false
+  },
+  "status_bar": {
+    "active_language_button": false
+  },
+  "icon_theme": "Zed (Default)",
+  "mouse_wheel_zoom": true,
+
+  "rounded_selection": false,
+  "selection_highlight":false,
+  "semantic_tokens": "combined",
+
+  "outline_panel": {
+    "button": false
+  },
+  "git_panel": {
+    "button": false
+  },
+  "collaboration_panel": {
+    "button": false
+  },
+  "bottom_dock_layout": "full",
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "git": {
+    "git_gutter": "hide",
+    "show_stage_restore_buttons": false,
+    "blame": {
+      "show_avatar": false
+    },
+    "inline_blame": {
+      "enabled": false
+    },
+    "disable_git": true
+  },
+  "fast_scroll_sensitivity": 2.0,
+  "scroll_sensitivity": 0.5,
+  "title_bar": {
+    "show": "hide_in_full_screen",
+    "show_sign_in": false,
+    "show_user_picture": false,
+  },
+  "cli_default_open_behavior": "existing_window",
+  "buffer_font_weight": 100.0,
+  "buffer_font_family": "Consolas",
+  "terminal": {
+    "font_size": 15.0,
+    "font_weight": 300.0,
+    "button": false,
+    "dock": "right",
+    "default_width": 700,
+    "shell": {
+      "program": "pwsh.exe"
+    },
+    "scroll_multiplier": 1.0,
+    "font_family": "Consolas"
+  },
+  "cursor_shape": "block",
+  "cursor_blink": false,
+  "project_panel": {
+    "dock": "left",
+    "auto_fold_dirs": false,
+    "button": false
+  },
+  "disable_ai": true,
+  "base_keymap": "VSCode",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 14.0,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "My Theme Dark",
+  },
+}

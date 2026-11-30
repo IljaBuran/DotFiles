@@ -1,0 +1,328 @@
+// Zed keymap
+//
+// Docs: https://zed.dev/docs/key-bindings
+// Default bindings: `zed: open default keymap` from the command palette.
+//
+// Layout: one "bindings" block + one "unbind" block per context.
+// "unbind" entries remove Zed's defaults so the new keys don't double up.
+[
+  // ───────────────────────────────────────────────────────────────
+  // Workspace — pane navigation (ctrl-e, then an arrow)
+  // ───────────────────────────────────────────────────────────────
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-e up": "workspace::ActivatePaneUp",
+      "ctrl-e down": "workspace::ActivatePaneDown",
+      "ctrl-e left": "workspace::ActivatePaneLeft",
+      "ctrl-e right": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-e": "file_finder::Toggle",
+      "ctrl-k ctrl-up": "workspace::ActivatePaneUp",
+      "ctrl-k ctrl-down": "workspace::ActivatePaneDown",
+      "ctrl-k ctrl-left": "workspace::ActivatePaneLeft",
+      "ctrl-k ctrl-right": "workspace::ActivatePaneRight"
+    }
+  },
+
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-1": ["task::Spawn", { "task_name": "Build" }],
+      "ctrl-2": ["task::Spawn", { "task_name": "Run" }]
+    }
+  },
+  
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "ctrl-w": "workspace::CloseActiveDock"
+    }
+  },
+  // ───────────────────────────────────────────────────────────────
+  // Editor
+  // ───────────────────────────────────────────────────────────────
+  {
+    "context": "Editor",
+    "bindings": {
+      // Lines
+      "shift-delete": "editor::DeleteLine",
+      "ctrl-shift-d": "editor::DuplicateLineDown",
+
+      // Indentation
+      "alt-shift-right": "editor::Indent",
+      "alt-shift-left": "editor::Outdent",
+
+      // Multi-cursor
+      "alt-shift-up": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }],
+      "alt-shift-down": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }],
+
+      // Line start / end
+      "ctrl-alt-left": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+      "ctrl-alt-right": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": true }],
+
+      // Page up / down
+      "ctrl-alt-up": "editor::MovePageUp",
+      "ctrl-alt-down": "editor::MovePageDown"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      // Lines
+      "ctrl-shift-k": "editor::DeleteLine",
+      "shift-delete": "editor::Cut",
+      "alt-shift-down": "editor::DuplicateLineDown",
+
+      // Indentation (and the syntax-node selection that used these keys)
+      "ctrl-]": "editor::Indent",
+      "ctrl-[": "editor::Outdent",
+      "alt-shift-right": "editor::SelectLargerSyntaxNode",
+      "alt-shift-left": "editor::SelectSmallerSyntaxNode",
+
+      // Multi-cursor (moved to ctrl-shift-up/down)
+      "ctrl-alt-up": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }],
+      "ctrl-alt-down": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }],
+
+      // Line start / end (moved to ctrl-alt-left/right)
+      "home": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+      "end": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": true }],
+      "ctrl-alt-left": "editor::MoveToPreviousSubwordStart",
+      "ctrl-alt-right": "editor::MoveToNextSubwordEnd",
+
+      // Page up / down (moved to ctrl-alt-up/down)
+      "pageup": "editor::MovePageUp",
+      "pagedown": "editor::MovePageDown"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      "shift-enter": "editor::NewlineAbove"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "unbind": {
+      "ctrl-shift-enter": "editor::NewlineAbove"
+    }
+  },
+
+  // ───────────────────────────────────────────────────────────────
+  // Find bar — arrows jump between matches
+  // ───────────────────────────────────────────────────────────────
+  {
+    "context": "BufferSearchBar",
+    "bindings": {
+      "up": "search::SelectPreviousMatch"
+    }
+  },
+  {
+    "context": "BufferSearchBar",
+    "unbind": {
+      "enter": "search::SelectNextMatch",
+      "shift-enter": "search::SelectPreviousMatch"
+    }
+  },
+  {
+    "context": "BufferSearchBar && !in_replace > Editor",
+    "bindings": {
+      "down": "search::SelectNextMatch",
+      "up": "search::SelectPreviousMatch"
+    }
+  },
+
+  // ───────────────────────────────────────────────────────────────
+  // Project panel
+  // ───────────────────────────────────────────────────────────────
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "enter": "project_panel::Open"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "unbind": {
+      "space": "project_panel::Open"
+    }
+  },
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "ctrl-enter": "project_panel::OpenSplitVertical"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "alt-shift-up": "editor::DuplicateLineUp"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-x": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-shift-p": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-r": "projects::OpenRecent"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-r ctrl-r": "editor::Rename"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "f2": "editor::Rename"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-b": "workspace::ToggleLeftDock"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "ctrl-alt-shift-right": "editor::SelectToNextSubwordEnd"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "ctrl-alt-shift-left": "editor::SelectToPreviousSubwordStart"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-alt-shift-left": [
+        "editor::SelectToBeginningOfLine",
+        {
+          "stop_at_soft_wraps": true,
+          "stop_at_indent": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "shift-home": [
+        "editor::SelectToBeginningOfLine",
+        {
+          "stop_at_soft_wraps": true,
+          "stop_at_indent": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-alt-shift-right": [
+        "editor::SelectToEndOfLine",
+        {
+          "stop_at_soft_wraps": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "shift-end": [
+        "editor::SelectToEndOfLine",
+        {
+          "stop_at_soft_wraps": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-right": "editor::ShowCompletions"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "ctrl-space": "editor::ShowCompletions"
+    }
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
+      "ctrl-b": [
+        "terminal::SendKeystroke",
+        "ctrl-b"
+      ]
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-b": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-`": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "unbind": {
+      "ctrl-shift-w": "workspace::CloseWindow"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-w": "pane::CloseActiveItem"
+    }
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
+      "ctrl-shift-w": "pane::CloseActiveItem"
+    }
+  },
+  {
+    "context": "Editor && mode == auto_height",
+    "unbind": {
+      "ctrl-shift-enter": "editor::NewlineBelow"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-enter": "editor::GoToDefinition"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "f12": "editor::GoToDefinition"
+    }
+  }
+]
